@@ -1,5 +1,6 @@
 name: Cube visual test
 on:
+  pull_request:
   push:
     paths:
       - '.github/workflows/visual-test.yml'
