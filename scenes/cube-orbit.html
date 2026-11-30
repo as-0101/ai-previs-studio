@@ -3,7 +3,12 @@ import * as THREE from '/node_modules/three/build/three.module.js';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x182332);
 const camera=new THREE.PerspectiveCamera(48,960/540,.1,100);
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(960,540);document.body.appendChild(renderer.domElement);
-const cube=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),[0xe74c3c,0x3498db,0xf1c40f,0x9b59b6,0x2ecc71,0xe67e22].map(color=>new THREE.MeshStandardMaterial({color})));cube.position.y=.5;scene.add(cube,new THREE.GridHelper(12,24),new THREE.HemisphereLight(0xffffff,0x667788,2));
+const cube=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),[0xe74c3c,0x3498db,0xf1c40f,0x9b59b6,0x2ecc71,0xe67e22].map(color=>new THREE.MeshStandardMaterial({color})));cube.position.y=.5;
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.MeshStandardMaterial({color:0x334455}));floor.rotation.x=-Math.PI/2;
+const marker=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,1.6,32),new THREE.MeshStandardMaterial({color:0xb9b9b9}));marker.position.set(-1.5,.8,-1.5);
+scene.add(cube,floor,marker,new THREE.HemisphereLight(0xffffff,0x667788,2));
 const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(4,6,3);scene.add(light);
-window.renderAt=t=>{const a=t/3;camera.position.set(3*Math.cos(a),1.8,3*Math.sin(a));camera.lookAt(0,.5,0);renderer.render(scene,camera);return {t,position:camera.position.toArray(),cube:cube.position.toArray(),speed:1};};window.renderAt(0);
+const ease=u=>{u=THREE.MathUtils.clamp(u,0,1);return u*u*(3-2*u)};
+const pos=t=>{const a=-Math.PI/3+2*Math.PI/3*ease(t/5),r=6-3.4*ease((t-.5)/4.5),h=2.6-1.2*ease(t/5);return new THREE.Vector3(r*Math.cos(a),h,r*Math.sin(a))};
+window.renderAt=t=>{cube.position.x=.7*ease((t-1)/3);camera.position.copy(pos(t));camera.lookAt(cube.position);renderer.render(scene,camera);return {t,position:camera.position.toArray(),cube:cube.position.toArray(),speed:pos(t+.001).distanceTo(pos(t-.001))/.002,fov:camera.fov};};window.renderAt(0);
 </script></body></html>
