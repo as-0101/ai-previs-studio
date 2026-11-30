@@ -26,6 +26,11 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
+      - name: Ensure system FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          ffmpeg -version
+          ffprobe -version
       - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8000 > /tmp/previs-http.log 2>&1 &
