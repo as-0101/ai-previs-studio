@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0}canvas{display:block}</style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head><body><script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x253344);
+const camera=new THREE.PerspectiveCamera(45,960/540,.1,50);camera.position.set(0,1.5,0);
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(960,540);document.body.appendChild(renderer.domElement);
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
+const bokeh=new BokehPass(scene,camera,{focus:3,aperture:.025,maxblur:.015});composer.addPass(bokeh);composer.addPass(new OutputPass());
+function target(x,z,size,color){const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d');for(let y=0;y<8;y++)for(let x=0;x<8;x++){ctx.fillStyle=(x+y)%2?color:'#e9e9e9';ctx.fillRect(x*32,y*32,32,32)}const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const mesh=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshBasicMaterial({map:tex}));mesh.position.set(x,1.5,z);scene.add(mesh);return mesh;}
+target(-.85,-3,1,'#a53525');target(2,-7,2.33,'#235caa');
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshBasicMaterial({color:0x394553}));floor.rotation.x=-Math.PI/2;floor.position.z=-10;scene.add(floor);
+window.renderAt=(t,dof=true)=>{const u=THREE.MathUtils.clamp((t-1)/3,0,1),focus=3+4*u*u*(3-2*u);bokeh.uniforms.focus.value=focus;bokeh.enabled=dof;composer.render();return {t,focus,dof,nearDepth:3,farDepth:7,fov:camera.fov};};window.renderAt(0);
+</script></body></html>
