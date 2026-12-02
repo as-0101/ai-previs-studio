@@ -9,7 +9,7 @@ PASS framing only: run 46624923358, artifact 15473363877, 120 frames, max absolu
 PASS transfer and holds; both-soft interval is a limitation. Run 46624923358 artifact 15473363877, all 120 PNGs measured per variant, six visually inspected, MP4 metadata verified. See handbook.
 
 ## Active: T04 matched dolly vs FOV zoom
-Stage: IMPLEMENT. Create matched fixed-subject test with foreground and background markers, 5s/24fps, identical initial and final foreground projected size for dolly and zoom, fixed aim, no DOF. Compare background/foreground size ratio and parallax. Integrate into existing render script and trigger PR workflow; save commit/run IDs. Inspect actual frames before acceptance.
+Stage: WAIT_RENDER. Scene scenes/dolly-zoom.html and tests/render.mjs committed at 05c7e8696bd6dc8d32bba397574862f1dc9aef34; workflow: not yet indexed. Next: fetch runs for this exact commit, download artifact, inspect matched PNGs and MP4 metadata; measure foreground height from pixels (not just analytic report), background ratio and screen displacement. 48° dolly 8→4m versus fixed 8m optical zoom matched using sphere tangent angular extent. Source candidate https://threejs.org/docs/#api/en/cameras/PerspectiveCamera (not independently retrieved this cycle). No visual acceptance yet.
 
 ## Next
 Reusable camera module; natural gait via existing licensed animation/IK libraries; ALEX scene blocking from verified Notion scenario and character sheets; remaining original A→B curriculum and Seedance A/B/C. Document tested methods in PREVIS_HANDBOOK.md, SKILL.md, SEEDANCE_CAMERA_PROMPTS.md and RESEARCH.md. Final Seedance validation remains gated by owner authorization.
