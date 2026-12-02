@@ -14,6 +14,7 @@ try {
  const page=await browser.newPage({viewport:{width:960,height:540}});
  const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  const fps=24;
+ console.log('T05 regression: rendering seven variants including rig-dolly and rig-zoom');
  for(const [name,scene,dof] of [['orbit','cube-orbit',false],['rack-clean','rack-focus',false],['rack-dof','rack-focus',true],['dolly','dolly-zoom',false],['zoom','dolly-zoom',true],['rig-dolly','camera-rig-test',false],['rig-zoom','camera-rig-test',true]]){
   const dir='results/'+name;await mkdir(dir,{recursive:true});
   await page.goto('http://127.0.0.1:8000/scenes/'+scene+'.html');
