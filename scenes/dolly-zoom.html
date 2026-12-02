@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0}canvas{display:block}</style></head><body><script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x26394a);
+const camera=new THREE.PerspectiveCamera(48,960/540,.1,100);
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(960,540);document.body.appendChild(renderer.domElement);
+function ball(x,y,z,r,color){const m=new THREE.Mesh(new THREE.SphereGeometry(r,48,32),new THREE.MeshStandardMaterial({color}));m.position.set(x,y,z);scene.add(m);return m;}
+const near=ball(0,1,0,.6,0xe75b35),far=ball(2,1,-5,.6,0x40aaff);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.MeshStandardMaterial({color:0x536373}));floor.rotation.x=-Math.PI/2;scene.add(floor,new THREE.HemisphereLight(0xffffff,0x555555,2));const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(3,5,4);scene.add(light);
+const f0=48*Math.PI/180, r=.6;
+function angularSize(d){return r/Math.sqrt(d*d-r*r);}
+window.renderAt=(t,zoom=false)=>{const u=THREE.MathUtils.clamp(t/(119/24),0,1),s=u*u*(3-2*u),d=8-4*s;camera.position.set(0,1,zoom?8:d);camera.lookAt(0,1,0);camera.fov=zoom?2*Math.atan(Math.tan(f0/2)*angularSize(8)/angularSize(d))*180/Math.PI:48;camera.updateProjectionMatrix();camera.updateMatrixWorld();const center=far.position.clone().project(camera);const nearHeight=angularSize(zoom?8:d)/Math.tan(camera.fov*Math.PI/360)*540;const farHeight=angularSize((zoom?8:d)+5)/Math.tan(camera.fov*Math.PI/360)*540;renderer.render(scene,camera);return {t,zoom,distance:camera.position.z,fov:camera.fov,nearHeight,farHeight,ratio:farHeight/nearHeight,farCenter:center.toArray()};};window.renderAt(0);
+</script></body></html>
