@@ -1,3 +1,6 @@
+# OWNER OVERRIDE — ACTIVE T06
+Stage: IMPLEMENT. Deliver the 30-second continuous chase MP4 first. T05 regression is deferred, not a prerequisite. Implement camera directly in scene if necessary. Do not spend another cycle solely on CI registration; use an independent cloud render route if needed. No local owner PC or paid resources. Deliver actual playable video and inspect frames before acceptance.
+
 # Execution queue — 2026-12-02
 Read START_HERE.md for historical evidence. This queue governs execution, not the final goal.
 One stage per wake-up: IMPLEMENT → WAIT_RENDER → INSPECT → FIX or DOCUMENT → NEXT. Never require all stages in one run. Persist stage, commit SHA, run ID, artifact ID and next action. A green CI is not visual acceptance. If a connector fails, record exact operation/error and try a legitimate alternative; never invent results. No merge main, local PC, paid resources or paid Seedance.
