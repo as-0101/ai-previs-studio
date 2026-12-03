@@ -1,6 +1,13 @@
 name: Cube visual test
 on:
+  pull_request:
+    paths:
+      - '.github/workflows/visual-test.yml'
+      - 'scenes/**'
+      - 'tests/**'
+      - 'package.json'
   push:
+    branches: [main]
     paths:
       - '.github/workflows/visual-test.yml'
       - 'scenes/**'
@@ -11,7 +18,7 @@ permissions:
   contents: read
 jobs:
   render:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -19,12 +26,20 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
+      - name: Ensure system FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          ffmpeg -version
+          ffprobe -version
       - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8000 > /tmp/previs-http.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://localhost:8000/ >/dev/null && break; sleep 1; done
+          curl -fsS http://localhost:8000/ >/dev/null
           node tests/render.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: cube-visual-results
           path: results/
+          if-no-files-found: error
